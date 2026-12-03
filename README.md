@@ -551,6 +551,10 @@ Bands align with the same calendar-date axis as Mood readings and remain clipped
 
 This is a **browser-local read-only overlay**. Cycle data never enters `DalliApp` syncable state, profiles, templates, server APIs, analytics or the Data Terminal's shared metrics store. Closing the Data Terminal, using Escape or switching accounts clears rendered sensitive bands; invalid/unavailable local storage fails closed without data loss. Existing cycle records are unchanged, no SQL/state migration, and the offline app cache is updated.
 
+## v4.35 — Department of Personal Space
+
+The mobile header now wraps the account and navigation groups onto separate rows when they cannot fit together. Login, registration and sync messages can wrap without colliding with the Data Terminal, About or Settings shortcuts. The signed-in profile button correctly respects its hidden state on every screen size. No state or database changes; the PWA cache is updated.
+
 ## Self-hosting
 
 See [DEPLOY.md](DEPLOY.md) for the provider-neutral self-hosting guide.

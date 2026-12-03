@@ -262,10 +262,10 @@ if (!html.includes('id="medsPanel"')
     || !html.includes('id="medicationsSettingsDetails"')
     || !html.includes('id="newMedicationName"')
     || !html.includes('id="newMedicationDose"')
-    || !html.includes('meds.css?v=4.34')) {
-  fail('v4.34 collapsible mobile editors or medication UI missing');
+    || !html.includes('meds.css?v=4.35')) {
+  fail('v4.35 collapsible mobile editors or medication UI missing');
 }
-if (!serviceWorker.includes("'./meds.css?v=4.34'")) {
+if (!serviceWorker.includes("'./meds.css?v=4.35'")) {
   fail('Medication stylesheet is missing from offline app cache');
 }
 
@@ -370,6 +370,17 @@ const mainCss = read('styles.css');
 if (mainCss.includes('.profile-switcher') || mainCss.includes('.profile-switch-button')) {
   fail('Main-screen profile switcher styles should be removed');
 }
+// The cloud account controls are inserted before the navigation group.
+if (!cloud.includes('topbarActions.before(accountZone)')
+    || !cloud.includes('accountButton.hidden = true')
+    || !cloud.includes('accountButton.hidden = false')
+    || !/\.account-zone\s+\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/.test(mainCss)
+    || !/\.topbar\s*\{\s*display:\s*flex;\s*flex-wrap:\s*wrap;/.test(mainCss)
+    || !/\.account-zone\s*\{[^}]*max-width:\s*100%;[^}]*flex-wrap:\s*wrap;/.test(mainCss)
+    || !/\.topbar-actions\s*\{[^}]*max-width:\s*100%;[^}]*flex-wrap:\s*wrap;/.test(read('info.css'))) {
+  fail('Header account visibility or responsive wrapping is missing');
+}
+
 const returnedLegacy = retiredSelectors.filter(selector => mainCss.includes(selector));
 if (returnedLegacy.length) {
   fail(`Retired CSS selectors returned: ${returnedLegacy.join(', ')}`);

@@ -446,6 +446,9 @@ input, select {
 
 .account-button:hover { background: rgba(255,255,255,.08); }
 
+/* Author-defined display:flex on the profile button must not override hidden. */
+.account-zone [hidden] { display: none !important; }
+
 .login-dialog {
   width: min(420px, calc(100% - 24px));
   padding: 0;
@@ -517,21 +520,6 @@ input, select {
 .login-buttons .secondary-button {
   margin-top: 0;
 }
-
-@media (max-width: 620px) {
-  .topbar {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .account-zone {
-    order: 3;
-    width: 100%;
-    justify-content: flex-end;
-    margin-left: 0;
-  }
-}
-
 
 /* Friendly account flow */
 .account-button-secondary {
@@ -772,14 +760,6 @@ input, select {
 }
 
 @media (max-width: 620px) {
-  .account-zone {
-    flex-wrap: wrap;
-  }
-
-  .account-zone .sync-status {
-    margin-right: auto;
-  }
-
   .generated-invite,
   .mail-test-controls {
     grid-template-columns: 1fr;
@@ -1775,50 +1755,46 @@ body {
   overscroll-behavior-y: auto;
 }
 
-/* Signed-in mobile header: sync, profile, settings on one compact right-aligned row. */
+/* Mobile header: keep account and navigation groups together when they fit,
+   otherwise let them occupy separate rows instead of overlapping. */
 @media (max-width: 620px) {
   .topbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
     gap: 12px 8px;
   }
 
   .brand-block {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    width: 100%;
+    flex: 0 0 100%;
+    min-width: 0;
   }
 
   .account-zone {
-    grid-column: 1;
-    grid-row: 2;
-    width: auto;
+    flex: 0 1 auto;
     min-width: 0;
-    margin-left: auto;
-    justify-self: end;
+    max-width: 100%;
+    margin-left: 0;
     justify-content: flex-end;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 7px;
   }
 
   .account-zone .sync-status {
-    margin-right: 0;
     flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .account-zone .account-button {
+    flex: 0 0 auto;
     min-width: 0;
-    max-width: min(42vw, 180px);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  #settingsButton {
-    grid-column: 2;
-    grid-row: 2;
-    justify-self: end;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .newswire {
